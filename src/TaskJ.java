@@ -1,15 +1,20 @@
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Scanner;
 public class TaskJ {
-    public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
-        String a = sc.nextLine();
-        String[] b = a.split(" ");
-        String c = b[0];
-        for(int i=0; i<b.length; i++){
-            if(b[i].length()>c.length()){
-                c = b[i];
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        ArrayList<String> words = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            String w = in.next();
+            if (w.length() >= 4) {
+                words.add(w);
             }
         }
-        System.out.println(c);
+        Collections.sort(words);
+        for (int i = 0; i < words.size(); i++) {
+            System.out.print(words.get(i) + " ");
+        }
     }
 }
