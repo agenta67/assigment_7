@@ -1,17 +1,25 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 public class TaskC {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String a = sc.nextLine().toLowerCase();
-        int b = 0;
-        for (int i = 0; i < a.length(); i++) {
-            char c = a.charAt(i);
-            if (c >= 'a' && c <= 'z') {
-                if (c == 'a' || c == 'o' || c == 'u' || c == 'e' || c == 'i') {
-                    b++;
-                }
-            }
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        int m = in.nextInt();
+        ArrayList<Integer> list1 = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int a = in.nextInt();
+            list1.add(a);
         }
-        System.out.println("Vowels = " + b);
+        ArrayList<Integer> list2 = new ArrayList<>();
+        for (int i = 0; i < m; i++) {
+            int b = in.nextInt();
+            list2.add(b);
+        }
+        for (int i = 0; i < m; i++) {
+            list1.add(list2.get(i));
+        }
+        for (int i = 0; i < list1.size(); i++) {
+            System.out.print(list1.get(i) + " ");
+        }
     }
 }
