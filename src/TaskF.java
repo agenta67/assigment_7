@@ -1,15 +1,16 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 public class TaskF {
-    public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
-        String a = sc.nextLine();
-        String b = "";
-        for(int i = 0; i<a.length(); i++){
-            char c = a.charAt(i);
-            if (!Character.isDigit(c)){
-                b+=c;
-            }
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        ArrayList<Integer> numbers = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            int a = in.nextInt();
+            numbers.add(a);
         }
-        System.out.println(b);
+        for (int i = n - 1; i >= 0; i--) {
+            System.out.print(numbers.get(i) + " ");
+        }
     }
 }
